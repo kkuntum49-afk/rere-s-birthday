@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rere's Birthday</title>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Roboto&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary-bg-color: #fff44f;
+      --primary-bg-color: #fff77f;
       --secondary-bg-color: #fff;
       --text-color: #4b3d00;
       --button-bg: #ffc107;
@@ -56,9 +57,11 @@
     }
 
     .card p {
-      color: var(--text-color);
-      font-size: 1.2em;
+       color: var(--text-color);
+       font-size: 1.8em; /* bisa diatur lebih besar */
+       font-family: 'Novacut', cursive;
     }
+    
 
     /* Cover animasi */
     .cover-closed {
@@ -171,6 +174,33 @@
       100% { transform: translateY(100vh) rotate(720deg); }
     }
 
+    /* dekorasi tetap */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      border-radius: 50%;
+      animation: float 10s linear infinite;
+      z-index: 1;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    .star {
+      position: absolute;
+      color: white;
+      font-size: 20px;
+      animation: twinkle 2s infinite alternate;
+      z-index: 1;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.2; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1.2); }
+    }
+
     /* Navigasi */
     .nav-controls {
       position: fixed;
@@ -194,10 +224,11 @@
     .control-btn:hover {
       background: var(--button-hover-bg);
     }
+
     /* Aturan baru untuk macan di bawah teks */
     .slide .tiger {
-      width: 300px;        /* ukuran sesuai keinginan */
-      margin-top: 20px;    /* jarak dari teks */
+      width: 300px;
+      margin-top: 20px;
       animation: shake 2s infinite ease-in-out;
     }
   </style>
@@ -206,6 +237,9 @@
 
   <!-- confetti -->
   <div class="confetti-container"></div>
+
+  <!-- div untuk balon & bintang -->
+  <div id="decorations"></div>
 
   <div class="slides-container">
     <!-- Slide 1 -->
@@ -224,7 +258,7 @@
       </div>
     </div>
 
-     <!-- Isi Slide (teks panjangmu) -->
+    <!-- Isi Slide lainnya (tetap seperti kode lama) -->
     <div class="slide"><div class="card"><p>Selamat bertambah usia, kamu akan bertemu semakin banyak rintangan tapi itulah yang akan membuatmu berkembang 💖</p><img src="macan.png" alt="Macan" class="tiger"></div></div>
     <div class="slide"><div class="card"><p>Semoga panjang umur, sehat selalu, dan bahagia terus 🎂</p><img src="macan.png" alt="Macan" class="tiger"></div></div>
     <div class="slide"><div class="card"><h1>✨ Make a wish ✨</h1><p>Semoga segala doa dan harapan kamu segera terwujud 💕</p><img src="macan.png" alt="Macan" class="tiger"></div></div>
@@ -239,6 +273,7 @@
     <div class="slide"><div class="card"><h1>ONE MORE</h1><p>Jangan pernah bandingkan prosesmu dengan orang lain, karena semua punya prosesnya masing-masing 🌟</p><img src="macan.png" alt="Macan" class="tiger"></div></div>
     <div class="slide"><div class="card"><p>Semua orang hebat dengan versinya masing-masing 💕</p><img src="macan.png" alt="Macan" class="tiger"></div></div>
     <div class="slide"><div class="card"><p>Sehat-sehat ya cantik, jangan lupa bersyukur 🙏</p><img src="macan.png" alt="Macan" class="tiger"></div></div>
+
     <!-- Slide terakhir -->
     <div class="slide">
       <h1>🎈 Surprise 🎈</h1>
@@ -299,14 +334,11 @@
     const bigBalloon = document.getElementById('bigBalloon');
     const surprise = document.getElementById('surprise');
     const popSound = new Audio('balon.mp3');
-    popSound.volume = 1; // nilai 0.0 sampai 1.0
+    popSound.volume = 1;
     bigBalloon.addEventListener('click', () => {
       popSound.currentTime = 0;
       popSound.play();
-
       bigBalloon.classList.add('pop-animation');
-
-      // Tambah pecahan balon
       for (let i = 0; i < 12; i++) {
         const shard = document.createElement('div');
         shard.className = 'shard';
@@ -317,7 +349,6 @@
         document.body.appendChild(shard);
         setTimeout(() => shard.remove(), 600);
       }
-
       setTimeout(() => {
         bigBalloon.style.display = 'none';
         surprise.style.display = 'block';
@@ -338,6 +369,27 @@
       setTimeout(() => confetti.remove(), 5000);
     }
     setInterval(createConfetti, 200);
+
+    // 🎈 Balon
+    for (let i = 0; i < 10; i++) {
+      let b = document.createElement("div");
+      b.className = "balloon";
+      b.style.left = Math.random() * 100 + "vw";
+      b.style.background = `hsl(${Math.random()*360},70%,60%)`;
+      b.style.animationDuration = (5 + Math.random() * 5) + "s";
+      document.getElementById("decorations").appendChild(b);
+    }
+
+    // ✨ Bintang
+    for (let i = 0; i < 40; i++) {
+      let s = document.createElement("div");
+      s.className = "star";
+      s.innerHTML = "★";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.top = Math.random() * 100 + "vh";
+      s.style.animationDuration = (1 + Math.random() * 2) + "s";
+      document.getElementById("decorations").appendChild(s);
+    }
 
     // Musik
     const musicBtn = document.getElementById('musicBtn');
